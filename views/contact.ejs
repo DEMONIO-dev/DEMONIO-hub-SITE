@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+<main>
+  <section class="wrap section narrow">
+    <h1>Contact</h1>
+    <p class="lead">Une question, une idee d'outil, un bug a signaler ?</p>
+    <ul class="contact-list">
+      <% if (content.contactGithub) { %><li><span class="tool-tag">github</span> <a href="https://github.com/<%= content.contactGithub %>" target="_blank" rel="noopener noreferrer"><%= content.contactGithub %></a></li><% } %>
+      <% if (content.contactTelegram) { %><li><span class="tool-tag">telegram</span> <a href="https://t.me/<%= content.contactTelegram.replace('@','') %>" target="_blank" rel="noopener noreferrer"><%= content.contactTelegram %></a></li><% } %>
+      <% if (content.contactEmail) { %><li><span class="tool-tag">email</span> <a href="mailto:<%= content.contactEmail %>"><%= content.contactEmail %></a></li><% } %>
+    </ul>
+  </section>
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>

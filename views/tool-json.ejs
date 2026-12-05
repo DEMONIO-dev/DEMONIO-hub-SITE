@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+<main>
+  <section class="wrap section tool-page">
+    <a class="back-link" href="/outils">&larr; Tous les outils</a>
+    <h1>JSON Formatter</h1>
+    <p class="lead">Colle du JSON, formate-le proprement ou minifie-le. Tout reste dans ton navigateur.</p>
+
+    <div class="tool-panel">
+      <textarea id="json-input" class="code-area" rows="10" placeholder='{"exemple": true, "valeur": 42}'></textarea>
+      <p id="json-status" class="strength" aria-live="polite"></p>
+      <div class="controls controls-row">
+        <button class="btn btn-primary" id="json-format" type="button">Formater</button>
+        <button class="btn btn-ghost" id="json-minify" type="button">Minifier</button>
+        <button class="btn btn-ghost" id="json-copy" type="button">Copier le resultat</button>
+      </div>
+      <textarea id="json-output" class="code-area" rows="10" readonly placeholder="Resultat..."></textarea>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>
+<script src="/public/js/tools/json.js"></script>
+</body>
+</html>

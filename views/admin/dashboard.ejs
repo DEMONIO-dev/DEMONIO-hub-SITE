@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body class="admin-body">
+  <main class="wrap section admin-dashboard">
+    <div class="admin-topbar">
+      <h1>Panneau admin</h1>
+      <form method="POST" action="logout">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="btn btn-ghost" type="submit">Se deconnecter</button>
+      </form>
+    </div>
+    <% if (saved) { %><p class="strength" style="color:#8fbf7a;">Modifications enregistrees.</p><% } %>
+
+    <form method="POST" action="content" class="admin-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <h2>Contenu du site</h2>
+      <label>Nom du site
+        <input type="text" name="siteName" value="<%= content.siteName %>">
+      </label>
+      <label>Titre d'accueil
+        <input type="text" name="heroTitle" value="<%= content.heroTitle %>">
+      </label>
+      <label>Sous-titre d'accueil
+        <textarea name="heroSubtitle" rows="2"><%= content.heroSubtitle %></textarea>
+      </label>
+      <label>Texte "A propos"
+        <textarea name="aboutText" rows="4"><%= content.aboutText %></textarea>
+      </label>
+
+      <h2>Bandeau d'annonce</h2>
+      <label class="checkbox"><input type="checkbox" name="announcementEnabled" <%= content.announcementEnabled ? 'checked' : '' %>> Afficher le bandeau</label>
+      <label>Texte du bandeau
+        <input type="text" name="announcementText" value="<%= content.announcementText %>">
+      </label>
+
+      <h2>Contact</h2>
+      <label>GitHub (nom d'utilisateur)
+        <input type="text" name="contactGithub" value="<%= content.contactGithub %>">
+      </label>
+      <label>Telegram
+        <input type="text" name="contactTelegram" value="<%= content.contactTelegram %>">
+      </label>
+      <label>Email
+        <input type="email" name="contactEmail" value="<%= content.contactEmail %>">
+      </label>
+
+      <h2>Outils visibles</h2>
+      <% Object.entries(content.tools).forEach(([key, tool]) => { %>
+        <label class="checkbox"><input type="checkbox" name="tool_<%= key %>" <%= tool.enabled ? 'checked' : '' %>> <%= tool.name %></label>
+      <% }) %>
+
+      <button class="btn btn-primary btn-wide" type="submit">Enregistrer</button>
+    </form>
+  </main>
+</body>
+</html>

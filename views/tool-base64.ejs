@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+<main>
+  <section class="wrap section tool-page">
+    <a class="back-link" href="/outils">&larr; Tous les outils</a>
+    <h1>Base64 / URL</h1>
+    <p class="lead">Encode ou decode un texte, en Base64 ou en format URL.</p>
+
+    <div class="tool-panel">
+      <textarea id="b64-input" class="code-area" rows="6" placeholder="Texte a encoder/decoder..."></textarea>
+      <p id="b64-status" class="strength" aria-live="polite"></p>
+      <div class="controls controls-row">
+        <button class="btn btn-primary" id="b64-encode" type="button">Encoder Base64</button>
+        <button class="btn btn-ghost" id="b64-decode" type="button">Decoder Base64</button>
+        <button class="btn btn-ghost" id="url-encode" type="button">Encoder URL</button>
+        <button class="btn btn-ghost" id="url-decode" type="button">Decoder URL</button>
+      </div>
+      <textarea id="b64-output" class="code-area" rows="6" readonly placeholder="Resultat..."></textarea>
+      <button class="btn btn-ghost" id="b64-copy" type="button">Copier le resultat</button>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>
+<script src="/public/js/tools/base64.js"></script>
+</body>
+</html>

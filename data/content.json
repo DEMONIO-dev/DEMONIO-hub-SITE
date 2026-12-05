@@ -1,0 +1,18 @@
+{
+  "siteName": "DEMONIO",
+  "heroTitle": "Des outils rapides, sans compte, sans pub.",
+  "heroSubtitle": "Une boite a outils web pensee pour les developpeurs et toute personne qui veut un travail propre, fait vite et bien.",
+  "announcementEnabled": false,
+  "announcementText": "Nouveaute : l'outil JSON Formatter vient d'arriver.",
+  "aboutText": "DEMONIO Hub regroupe une serie d'outils web gratuits et open-source, construits pour etre rapides, lisibles et utiles au quotidien. Aucune donnee saisie dans les outils n'est envoyee a un serveur : tout tourne dans ton navigateur.",
+  "contactEmail": "",
+  "contactTelegram": "@ch_demonio",
+  "contactGithub": "demonio-dev",
+  "tools": {
+    "password": { "enabled": true, "name": "Generateur de mot de passe", "description": "Mots de passe forts et aleatoires, personnalisables." },
+    "json": { "enabled": true, "name": "JSON Formatter", "description": "Formate, valide et minifie du JSON instantanement." },
+    "text": { "enabled": true, "name": "Boite a outils texte", "description": "Compteur de mots/caracteres et conversion de casse." },
+    "converter": { "enabled": true, "name": "Convertisseur d'unites", "description": "Longueur, poids et temperature, converti en direct." },
+    "base64": { "enabled": true, "name": "Base64 / URL", "description": "Encode et decode en Base64 ou en URL." }
+  }
+}

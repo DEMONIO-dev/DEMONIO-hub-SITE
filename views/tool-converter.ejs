@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+<main>
+  <section class="wrap section tool-page">
+    <a class="back-link" href="/outils">&larr; Tous les outils</a>
+    <h1>Convertisseur d'unites</h1>
+    <p class="lead">Longueur, poids et temperature : saisis une valeur, le resultat suit en direct.</p>
+
+    <div class="tool-panel">
+      <label class="select-label">
+        Categorie
+        <select id="conv-category">
+          <option value="length">Longueur</option>
+          <option value="weight">Poids</option>
+          <option value="temperature">Temperature</option>
+        </select>
+      </label>
+
+      <div class="converter-row">
+        <div class="converter-col">
+          <input id="conv-input" type="number" value="1" step="any">
+          <select id="conv-from"></select>
+        </div>
+        <span class="converter-equals">=</span>
+        <div class="converter-col">
+          <input id="conv-output" type="text" readonly>
+          <select id="conv-to"></select>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>
+<script src="/public/js/tools/converter.js"></script>
+</body>
+</html>

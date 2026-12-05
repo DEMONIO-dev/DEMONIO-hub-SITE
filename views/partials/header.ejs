@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/">DEMONIO</a>
+    <nav class="main-nav">
+      <a href="/">Accueil</a>
+      <a href="/outils">Outils</a>
+      <a href="/a-propos">A propos</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<% if (typeof content !== 'undefined' && content.announcementEnabled && content.announcementText) { %>
+<div class="announcement">
+  <div class="wrap"><%= content.announcementText %></div>
+</div>
+<% } %>

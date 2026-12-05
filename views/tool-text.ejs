@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+<main>
+  <section class="wrap section tool-page">
+    <a class="back-link" href="/outils">&larr; Tous les outils</a>
+    <h1>Boite a outils texte</h1>
+    <p class="lead">Compte les mots et caracteres, convertis la casse en un clic.</p>
+
+    <div class="tool-panel">
+      <textarea id="text-input" class="code-area" rows="8" placeholder="Colle ou ecris ton texte ici..."></textarea>
+      <p id="text-stats" class="strength" aria-live="polite">0 mot(s) - 0 caractere(s)</p>
+      <div class="controls controls-row">
+        <button class="btn btn-ghost" data-case="upper" type="button">MAJUSCULES</button>
+        <button class="btn btn-ghost" data-case="lower" type="button">minuscules</button>
+        <button class="btn btn-ghost" data-case="title" type="button">Chaque Mot</button>
+        <button class="btn btn-ghost" data-case="sentence" type="button">Premiere lettre</button>
+        <button class="btn btn-ghost" data-case="camel" type="button">camelCase</button>
+        <button class="btn btn-ghost" data-case="snake" type="button">snake_case</button>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>
+<script src="/public/js/tools/text.js"></script>
+</body>
+</html>

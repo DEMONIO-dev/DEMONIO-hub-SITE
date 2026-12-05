@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <h1><%= content.heroTitle %></h1>
+      <p class="hero-sub"><%= content.heroSubtitle %></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/outils">Voir les outils</a>
+        <a class="btn btn-ghost" href="/a-propos">Pourquoi DEMONIO</a>
+      </div>
+    </div>
+    <div class="terminal" aria-hidden="true">
+      <div class="terminal-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="terminal-title">demonio.sh</span>
+      </div>
+      <div class="terminal-body">
+        <p>$ demonio --list-tools</p>
+        <% Object.values(content.tools).filter(t => t.enabled).forEach(t => { %>
+          <p>&gt; <%= t.name.toLowerCase() %> <span class="ok">ready</span></p>
+        <% }) %>
+        <p>$ <span class="cursor">_</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Les outils disponibles</h2>
+    <ul class="tool-list">
+      <% if (content.tools.password.enabled) { %>
+      <li><a href="/outils/mot-de-passe"><span class="tool-tag">password</span><%= content.tools.password.name %></a><p><%= content.tools.password.description %></p></li>
+      <% } %>
+      <% if (content.tools.json.enabled) { %>
+      <li><a href="/outils/json-formatter"><span class="tool-tag">json</span><%= content.tools.json.name %></a><p><%= content.tools.json.description %></p></li>
+      <% } %>
+      <% if (content.tools.text.enabled) { %>
+      <li><a href="/outils/texte"><span class="tool-tag">text</span><%= content.tools.text.name %></a><p><%= content.tools.text.description %></p></li>
+      <% } %>
+      <% if (content.tools.converter.enabled) { %>
+      <li><a href="/outils/convertisseur"><span class="tool-tag">units</span><%= content.tools.converter.name %></a><p><%= content.tools.converter.description %></p></li>
+      <% } %>
+      <% if (content.tools.base64.enabled) { %>
+      <li><a href="/outils/base64"><span class="tool-tag">base64</span><%= content.tools.base64.name %></a><p><%= content.tools.base64.description %></p></li>
+      <% } %>
+    </ul>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>

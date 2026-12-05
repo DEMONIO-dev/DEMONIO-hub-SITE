@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+<main>
+  <section class="wrap section">
+    <h1>Tous les outils</h1>
+    <p class="lead">Chaque outil tourne entierement dans ton navigateur : rien n'est envoye a un serveur.</p>
+    <ul class="tool-list">
+      <% if (content.tools.password.enabled) { %>
+      <li><a href="/outils/mot-de-passe"><span class="tool-tag">password</span><%= content.tools.password.name %></a><p><%= content.tools.password.description %></p></li>
+      <% } %>
+      <% if (content.tools.json.enabled) { %>
+      <li><a href="/outils/json-formatter"><span class="tool-tag">json</span><%= content.tools.json.name %></a><p><%= content.tools.json.description %></p></li>
+      <% } %>
+      <% if (content.tools.text.enabled) { %>
+      <li><a href="/outils/texte"><span class="tool-tag">text</span><%= content.tools.text.name %></a><p><%= content.tools.text.description %></p></li>
+      <% } %>
+      <% if (content.tools.converter.enabled) { %>
+      <li><a href="/outils/convertisseur"><span class="tool-tag">units</span><%= content.tools.converter.name %></a><p><%= content.tools.converter.description %></p></li>
+      <% } %>
+      <% if (content.tools.base64.enabled) { %>
+      <li><a href="/outils/base64"><span class="tool-tag">base64</span><%= content.tools.base64.name %></a><p><%= content.tools.base64.description %></p></li>
+      <% } %>
+    </ul>
+  </section>
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>

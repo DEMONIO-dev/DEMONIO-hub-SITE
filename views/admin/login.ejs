@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body class="admin-body">
+  <main class="admin-login wrap">
+    <h1>Panneau admin</h1>
+    <% if (error) { %><p class="strength error"><%= error %></p><% } %>
+    <form method="POST" action="" class="admin-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label>Nom d'utilisateur
+        <input type="text" name="username" autocomplete="username" required autofocus>
+      </label>
+      <label>Mot de passe
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn-primary btn-wide" type="submit">Se connecter</button>
+    </form>
+  </main>
+</body>
+</html>

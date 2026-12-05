@@ -1,0 +1,14 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span class="footer-rule">$ whoami</span>
+    <p>&copy; <%= new Date().getFullYear() %> <strong>DEMONIO</strong>. Tous droits reserves.</p>
+    <div class="footer-links">
+      <% if (typeof content !== 'undefined' && content.contactGithub) { %>
+        <a href="https://github.com/<%= content.contactGithub %>" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <% } %>
+      <% if (typeof content !== 'undefined' && content.contactTelegram) { %>
+        <a href="https://t.me/<%= content.contactTelegram.replace('@','') %>" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <% } %>
+    </div>
+  </div>
+</footer>
